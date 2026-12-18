@@ -29,9 +29,19 @@ brew upgrade context7-cli
 - `sprite` — CLI for managing Sprites. Project source: https://sprites.dev
 - `worktree-manager` — Go CLI for managing Git worktrees as task-oriented development environments. Project source: https://github.com/mattjmcnaughton/worktree-manager
 
+## Available Casks
+
+- `ouvi` — Menu bar dictation app for Apple silicon Macs on macOS 15 (Sequoia) or later. Project source: https://github.com/mattjmcnaughton/ouvi
+
+```bash
+brew install --cask mattjmcnaughton/tap/ouvi
+```
+
+ouvi is ad-hoc signed and not notarized, so macOS blocks its first launch with "“ouvi” Not Opened". Click Done, then open System Settings › Privacy & Security and click Open Anyway next to "“ouvi” was blocked to protect your Mac", then Open Anyway again; this path ends with a prompt for an administrator name and password. Running `xattr -dr com.apple.quarantine /Applications/ouvi.app` before opening it skips all of that. The `ouvi` command-line helper works without either step.
+
 ## Development
 
-Formula definitions live in `Formula/`.
+Formula definitions live in `Formula/` and cask definitions in `Casks/`. Validate a cask with `brew style` and `brew audit --cask --strict` using its tap-qualified name.
 
 ### Using Claude Code
 
