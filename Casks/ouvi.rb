@@ -1,6 +1,6 @@
 cask "ouvi" do
-  version "1.3.0"
-  sha256 "42a9d972287cf42bf5f83266346938478e14247e34b3af28d72b4a09e9e14443"
+  version "1.4.0"
+  sha256 "3c105ff99eb604ec9273e29461ee024d6285e1d874def4d09890898262c06b53"
 
   url "https://github.com/mattjmcnaughton/ouvi/releases/download/v#{version}/ouvi-#{version}.zip"
   name "ouvi"
@@ -28,7 +28,7 @@ cask "ouvi" do
   caveats <<~EOS
     ouvi is not notarized by Apple, so macOS blocks its first launch with
     "“ouvi” Not Opened. Apple could not verify “ouvi” is free of malware".
-    Click Done, then allow it once in either of these ways:
+    Click Done, then allow it in either of these ways:
 
       1. Soon after that attempt, open System Settings › Privacy & Security,
          scroll to Security, click Open Anyway next to
@@ -40,6 +40,10 @@ cask "ouvi" do
            xattr -dr com.apple.quarantine #{appdir}/ouvi.app
 
     The ouvi command-line helper works without this step.
+
+    Homebrew puts the quarantine flag back on every upgrade, so after
+    `brew upgrade` you allow ouvi again the same way. Upgrades started from
+    ouvi's menu (Check for Updates…) remove the flag for you.
 
     Optional: "Dictate into apps" (off by default, Settings › Shortcuts)
     pastes into the focused app and needs Accessibility permission in
