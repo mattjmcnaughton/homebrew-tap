@@ -1,6 +1,6 @@
 cask "ouvi" do
-  version "1.4.0"
-  sha256 "3c105ff99eb604ec9273e29461ee024d6285e1d874def4d09890898262c06b53"
+  version "1.5.0"
+  sha256 "7a02dd50974035de5717fdda2373a46e719ce4f29326f9e3ae69ab530764fa55"
 
   url "https://github.com/mattjmcnaughton/ouvi/releases/download/v#{version}/ouvi-#{version}.zip"
   name "ouvi"
