@@ -1,6 +1,6 @@
 cask "ouvi" do
-  version "1.8.0"
-  sha256 "b1f6c5ae3ea224c62c5dd6fc93b34516df8709802417fceab6911c9c3a9ca2a7"
+  version "1.8.1"
+  sha256 "9e9d249f377c925d44528370cc641b54bcc88468e343ea307f6cf80dfd03125f"
 
   url "https://github.com/mattjmcnaughton/ouvi/releases/download/v#{version}/ouvi-#{version}.zip"
   name "ouvi"
@@ -26,31 +26,16 @@ cask "ouvi" do
   ]
 
   caveats <<~EOS
-    ouvi is not notarized by Apple, so macOS blocks its first launch with
-    "“ouvi” Not Opened. Apple could not verify “ouvi” is free of malware".
-    Click Done, then allow it in either of these ways:
-
-      1. Soon after that attempt, open System Settings › Privacy & Security,
-         scroll to Security, click Open Anyway next to
-         "“ouvi” was blocked to protect your Mac", then click Open Anyway
-         again. This path ends with a prompt for an administrator name
-         and password.
-
-      2. Or run this, which skips all of the above:
-           xattr -dr com.apple.quarantine #{appdir}/ouvi.app
-
-    The ouvi command-line helper works without this step.
-
-    Homebrew puts the quarantine flag back on every upgrade, so after
-    `brew upgrade` you allow ouvi again the same way. Upgrades started from
-    ouvi's menu (Check for Updates…) remove the flag for you.
+    ouvi is signed with a Developer ID and notarized by Apple. The first time
+    you open it, and after each upgrade, macOS asks whether to open an app
+    downloaded from the internet; click Open.
 
     Optional: "Dictate into apps" (off by default, Settings › Shortcuts)
     pastes into the focused app and needs Accessibility permission in
     System Settings › Privacy & Security › Accessibility (on macOS 27,
-    System & App Protection Override). macOS grants it to one build, so if
-    it stops pasting after an upgrade, remove ouvi from that list and allow
-    it again. See https://github.com/mattjmcnaughton/ouvi/blob/main/docs/PERMISSIONS.md
+    System & App Protection Override). If it stops pasting after the first
+    upgrade from a version before 1.8.1, remove ouvi from that list and
+    allow it again. See https://github.com/mattjmcnaughton/ouvi/blob/main/docs/PERMISSIONS.md
 
     To also delete ouvi's API keys from the Keychain, run
     `ouvi uninstall --yes` before `brew uninstall --zap ouvi`.
